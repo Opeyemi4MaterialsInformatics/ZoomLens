@@ -1,0 +1,4 @@
+config,target_efl_mm,efl_mm,efl_error_mm,working_f_number,aperture_value,aperture_type,detector_z_mm,last_vertex_to_detector_mm,maximum_field_deg
+Wide,50,49.999345119219946,-0.0006548807800541567,5.024872647491519,10.0,EntrancePupilDiameter,184.584,52.082,26.334
+Mid,100,99.9999143301006,-8.566989940561598e-05,10.012483640949345,10.0,EntrancePupilDiameter,184.584,52.082,13.901
+Tele,150,150.00175401521483,0.0017540152148285415,15.008506323962445,10.0,EntrancePupilDiameter,184.58399999999997,52.082,9.369

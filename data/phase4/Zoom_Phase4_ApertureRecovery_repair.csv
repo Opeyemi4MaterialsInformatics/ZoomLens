@@ -1,0 +1,28 @@
+stop_conic_delta,step,minimum_clearance,status,failures
+0.0,0,,local native miss,
+0.03,0,,local native miss,
+-0.03,0,,local native miss,
+0.09,0,,local native miss,
+-0.09,0,,local native miss,
+0.18,0,0.4095013527562013,"{('vignette', 11): 2, ('vignette', 10): 8, ('vignette', 7): 54}",64
+0.18,1,0.4095013527562013,"{('vignette', 11): 4, ('vignette', 10): 6, ('vignette', 7): 53}",63
+0.18,2,0.4095013527562013,"{('vignette', 10): 3, ('vignette', 8): 4, ('vignette', 7): 49, ('vignette', 11): 5}",61
+0.18,3,0.4095013527562013,"{('vignette', 11): 5, ('vignette', 10): 1, ('vignette', 8): 4, ('vignette', 7): 47, ('vignette', 9): 2}",59
+0.18,4,0.4095013527562013,"{('vignette', 11): 6, ('vignette', 7): 41, ('vignette', 8): 6, ('vignette', 9): 2}",55
+0.18,5,0.33861912636343394,"{('vignette', 11): 6, ('vignette', 7): 36, ('vignette', 8): 7, ('vignette', 9): 2}",51
+0.18,6,0.26218843091838107,"{('vignette', 11): 4, ('vignette', 8): 3, ('vignette', 7): 33}",40
+0.18,7,0.1849525242008756,"{('vignette', 11): 3, ('vignette', 8): 4, ('vignette', 7): 31, ('vignette', 9): 1}",39
+0.18,8,0.106893530644256,"{('vignette', 11): 1, ('vignette', 8): 1, ('vignette', 7): 30}",32
+0.18,9,0.07021822438504799,"{('vignette', 11): 1, ('vignette', 9): 1, ('vignette', 7): 30}",32
+-0.18,0,,local native miss,
+0.3,0,0.4095013527562013,"{('vignette', 10): 5, ('vignette', 7): 54}",59
+0.3,1,0.4095013527562013,"{('vignette', 11): 2, ('vignette', 10): 3, ('vignette', 7): 53, ('vignette', 8): 1}",59
+0.3,2,0.4095013527562013,"{('vignette', 11): 2, ('vignette', 10): 3, ('vignette', 8): 4, ('vignette', 7): 49, ('vignette', 9): 1}",59
+0.3,3,0.4095013527562013,"{('vignette', 11): 2, ('vignette', 10): 1, ('vignette', 9): 4, ('vignette', 7): 47, ('vignette', 8): 2}",56
+0.3,4,0.33861912636343394,"{('vignette', 11): 3, ('vignette', 7): 43, ('vignette', 8): 2}",48
+0.3,5,0.26218843091838107,"{('vignette', 11): 3, ('vignette', 7): 36, ('vignette', 8): 5, ('vignette', 9): 4}",48
+0.3,6,0.1849525242008756,"{('vignette', 11): 3, ('vignette', 8): 3, ('vignette', 7): 33}",39
+0.3,7,0.14866721472298483,"{('vignette', 11): 3, ('vignette', 9): 3, ('vignette', 7): 31, ('vignette', 8): 2}",39
+0.3,8,0.07021822438504799,"{('vignette', 11): 3, ('vignette', 8): 1, ('vignette', 7): 30, ('vignette', 9): 2}",36
+0.3,9,-0.009081294863207745,clearance,
+-0.3,0,,local native miss,

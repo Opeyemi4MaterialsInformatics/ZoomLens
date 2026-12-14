@@ -1,0 +1,2 @@
+trial,bend_g2_per_mm,bend_g3_per_mm,max_focus_mm,max_efl_error_mm,protected_focus_drift_mm,failures
+1,0.0006156174402069507,-0.0001116023826531308,4.745207798555184,2.013304421797173,0.09935883042237567,0

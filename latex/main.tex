@@ -1,0 +1,195 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.82in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,siunitx,float,xcolor,hyperref}
+\graphicspath{{figures/}{../figures/}}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black}
+\urlstyle{same}
+\DeclareMathSizes{8}{8}{8}{8}
+\DeclareMathSizes{9}{9}{8}{8}
+\DeclareMathSizes{10}{10}{8}{8}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\input{tables/final_numbers}
+\newcommand{\plot}[4][.93]{\begin{figure}[htbp]\centering\includegraphics[width=#1\linewidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\title{\textbf{A Mechanically Compensated RGB Zoom Lens}\\[4pt]\large PHYS 5370 Final Project}
+\author{Opeyemi Akanbi}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A nominal \(3\times\), 50--150 mm RGB zoom was developed from four paraxial groups into a six-element objective with a moving negative variator, moving positive compensator and fixed detector. The accepted lens spans 51.630--149.562 mm (\(\ZoomRatio\times\)). All 39,930 sampled RGB rays passed across eleven configurations at the full nominal angular fields. Real-ray compensation lowered the worst green axial focus offset from 11.328 to \FocusWorst~mm. The green corner chief ray falls 0.996--1.705 mm short of the physical detector corner at the three anchors. The final selection preserves \MinClear~mm of minimum modeled clearance and \MinReserve~mm of minimum sampled radial aperture reserve.
+\end{abstract}
+
+\section{Introduction}
+A zoom lens changes effective focal length (EFL) by moving powered groups. The variator changes system power and the compensator moves the image toward a stationary detector. A parfocal zoom maintains the image plane as the focal length changes. The project objective was to realize this mechanical arrangement for three visible wavelengths. Finite element thickness, dispersion, surface incidence angles and off-axis aberrations affect the real image and must be evaluated after first-order design \cite{smith,opticstudio}. Figure~\ref{fig:architecture} identifies the moving and stationary groups.
+\plot{final_architecture}{Four-group mechanical architecture of the accepted six-element zoom. Signs give the group powers. The detector and outer groups define the fixed assembly.}{fig:architecture}
+
+\section{Design requirements}
+The object is at infinity. The square detector is \(35\times35~\mathrm{mm}\), with a corner radius \(r_c=\sqrt{2}(17.5)=\CornerRadius~\mathrm{mm}\). Ideal rectilinear mapping at target focal length defines the nominal field through \(\theta=\arctan(r/f)\). Center, edge and corner are sampled on a radial meridian. The equal-weight wavelengths are 0.4861, 0.5876 and \(0.6563~\mu\mathrm{m}\), with green primary. Table~\ref{tab:req} summarizes the targets and outcomes.
+\begin{table}[htbp]\centering\small
+\caption{Project requirements and accepted performance.}\label{tab:req}
+\begin{tabular}{@{}lll@{}}\toprule
+Requirement & Target & Accepted outcome\\\midrule
+Wide / middle / tele EFL (mm) & 50 / 100 / 150 & 51.630 / 101.628 / 149.562, near target\\
+Zoom ratio & \(3\times\) & \(\ZoomRatio\times\), near target\\
+Fixed detector & Stationary & 190.63285 mm, achieved\\
+Mechanical compensation & Fixed G1 and G4 & Moving G2 and G3, achieved\\
+RGB nominal angular field & All eleven settings & 39,930/39,930 sampled rays passed\\
+Real axial focus offset & 0 mm ideal & \FocusWorst~mm worst, limitation\\
+Corner mapping & \CornerRadius~mm radius & 23.043--23.753 mm at anchors, limitation\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Paraxial four-group design}
+For ray height and slope \((y,u)\), use the thin-lens and translation matrices
+\[
+L(f)=\begin{bmatrix}1&0\\-1/f&1\end{bmatrix},\qquad
+P(d)=\begin{bmatrix}1&d\\0&1\end{bmatrix}.
+\]
+The positive--negative--positive--positive system matrix through G4 is \(M=L_4P_{34}L_3P_{23}L_2P_{12}L_1=\bigl[\begin{smallmatrix}A&B\\C&D\end{smallmatrix}\bigr]\), with \(f_{\mathrm{eff}}=-1/C\). For the infinity object, \(A+d_{4I}C=0\) fixes the paraxial image plane. The two moving coordinates change the three intergroup spacings while retaining the fixed separation of G1 and G4. Tables~\ref{tab:groups} and \ref{tab:parax} give the original first-order solution. Figure~\ref{fig:parax} shows the native layouts of that baseline.
+\begin{table}[htbp]\centering
+\caption{Original paraxial group focal lengths.}\label{tab:groups}
+\begin{tabular}{lrrrr}\toprule
+ & G1 & G2 & G3 & G4\\\midrule
+Focal length (mm)&111.579&$-24.373$&58.014&94.934\\\bottomrule
+\end{tabular}\end{table}
+\begin{table}[htbp]\centering
+\caption{Original paraxial spacings and EFL, in mm. I denotes the image plane.}\label{tab:parax}
+\begin{tabular}{lrrrrr}\toprule
+ & G1--G2 & G2--G3 & G3--G4 & G4--I & EFL\\\midrule
+Wide&56.235&60.450&15.817&52.082&49.999\\
+Middle&70.589&40.749&21.164&52.082&100.000\\
+Telephoto&74.347&24.365&33.790&52.082&150.002\\\bottomrule
+\end{tabular}\end{table}
+\begin{figure}[htbp]\centering
+\includegraphics[width=.32\linewidth]{paraxial_layout_wide}\hfill
+\includegraphics[width=.32\linewidth]{paraxial_layout_mid}\hfill
+\includegraphics[width=.32\linewidth]{paraxial_layout_tele}
+\caption{Native paraxial layouts at wide, middle and telephoto, from left to right. The variator and compensator change their separations across the three settings.}\label{fig:parax}
+\end{figure}
+
+\section{Conversion to real glass}
+The initial real model replaced each ideal group with an N-BK7 singlet. Refraction at separated curved interfaces shifts principal planes and changes the required group positions. The wavelength-dependent refractive index changes focus and mapping. At large incidence angles the original symmetric G2 encountered total internal reflection at its glass-to-air surface S4. Rebending G2 to approximately \(-25\) and \(+60\) mm redistributed its power and lowered the critical incidence for the retained field.
+
+\section{Phase 1 limitation}
+The four-singlet model achieved anchor EFLs of 50.011, 100.001 and 149.996 mm and passed all 243 sampled RGB rays at 39\% of nominal radial field. The full-field attempt still failed at the wide corner. This established the first-order motion and identified a need for additional shape and dispersion variables for full-field operation.
+
+\section{Six-element achromatic redesign}
+G1 and G3 became N-BK7/N-SF5 doublets. G2 and G4 remained N-BK7 singlets. Crown and flint have different dispersion, allowing their component powers to balance first-order primary color while preserving net group power \cite{schott,smith}. The new interfaces also allowed redistribution of ray angles and aberration correction. The optimized configuration retained a front stop at S2, a fixed rear group and the two independently moving internal groups.
+
+\section{Full-field recovery}
+Phase 2 restored the nominal angular fields with an 8.5 mm entrance pupil and real ray aiming. The final audit traced 121 pupil samples at ten radial field levels per configuration, for three wavelengths and eleven configurations. All 39,930 reached the detector plane. The native result codes recorded zero misses, TIR events and vignettes. A separate intercept audit compared hits with the actual clear semi-diameters and found zero overrun events. The minimum radial reserve was \MinReserve~mm. The sag-based check of facing surfaces at their overlapping apertures yielded a minimum modeled clearance of \MinClear~mm. These are sampled, nominal-model margins.
+
+\section{Parfocal optimization}
+Phase 3 refit the real group motion and explored limited optical and aperture adjustments under full-field ray and clearance checks. For green on-axis rays, the displacement minimizing the mean squared distance from the ray centroid is
+\[
+\Delta z_{\mathrm{best}}=-\frac{\sum_i\widetilde r_i\cdot\widetilde u_i}
+                              {\sum_i|\widetilde u_i|^2},\qquad
+u_i=(l_i/n_i,m_i/n_i).
+\]
+Here \(r_i\) is the image-plane intercept, \(u_i\) the outgoing slope and tildes indicate centering. Temporary native plane offsets at the three anchors verified the metric. Positive offsets lie behind the detector. The worst magnitude fell from 11.328 to \FocusWorst~mm. Figure~\ref{fig:focus} places the maximum at \FocusWorstEFL~mm actual EFL, the nominal 80 mm setting. \FocusCount{} of eleven settings lie within 2 mm.
+\plot{final_focus_vs_zoom}{Green on-axis real-ray focus offset relative to the fixed detector. Markers are actual OpticStudio configurations. Dashed lines give the intermediate \(\pm2\) mm limits.}{fig:focus}
+
+\section{Phase 4 trade-off investigation}
+Table~\ref{tab:trade} compares the retained Phase 3 lens with the best stable Phase 4 trial. The gain was 0.138 mm (2.8\%) at the cost of smaller clearance and radial reserve. Correcting the five-ring merit sum and targeting the nominal 80 mm setting produced a 4.193 mm worst error with 73 failed ray samples. Enlarging the common apertures in the diagnostic trial recovered the rays and drove modeled clearance to \(-0.760\) mm, implying interference. The frozen Phase 3 lens was selected for its larger margins and complete sampled transmission.
+\begin{table}[htbp]\centering
+\caption{Engineering trade-off between accepted Phase 3 and the best stable Phase 4 trial.}\label{tab:trade}
+\begin{tabular}{@{}lrr@{}}\toprule Metric & Phase 3 & Phase 4\\\midrule
+\input{tables/final_trade}
+\end{tabular}\end{table}
+
+\section{Final optical prescription}
+Table~\ref{tab:rx} shows the native wide prescription, with glass listed after the surface and the axial thickness measured to the next surface. S6 is a powerless air datum with paired spacing pickups. S12 is the image. Asterisks mark configuration-dependent thicknesses. The exact CSV export includes all eleven configurations, native comments, mechanical and clear semi-diameters, conics and fourth-order asphere coefficients. The standard-type conic surfaces and four even-aspheric surfaces in the saved file are included explicitly.
+\begin{table}[htbp]\centering\scriptsize\setlength{\tabcolsep}{3.1pt}
+\caption{Accepted prescription at wide. Radius, axial thickness and clear semi-diameter are in mm. \(A_4\) is in \(\mathrm{mm}^{-3}\).}\label{tab:rx}
+\begin{tabular}{@{}rllrrlrrrl@{}}\toprule
+S & Group & Type & Radius & Thickness & Glass & Clear semi-dia. & Conic & \(A_4\) & Note\\\midrule
+\input{tables/final_rx}
+\end{tabular}\end{table}
+
+\section{Zoom motion and mechanical compensation}
+Table~\ref{tab:zoom} lists the eleven solved configurations. The axial origin is the S1 vertex and the common detector is at 190.63285 mm. Figure~\ref{fig:motion} shows nonlinear motion in both groups. The compensator reverses between the first two settings before moving toward the image, while the relative rate of motion changes throughout the zoom. Connecting lines guide the eye between verified settings. The sampled path does not establish transmission or focus at intermediate cam positions.
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{4.5pt}
+\caption{Eleven-position native zoom sweep. Lengths are in mm. Each setting traces 3,630 samples.}\label{tab:zoom}
+\begin{tabular}{@{}rrrrrrrrr@{}}\toprule
+Target & EFL & \(z_{G2}\) & \(z_{G3}\) & \(z_{\rm best}\) & \(\Delta z\) & Corner & Clearance & Passed\\\midrule
+\input{tables/final_zoom}
+\end{tabular}\end{table}
+\plot{final_zoom_group_motion}{Native G2 and G3 front-vertex coordinates against actual EFL. The opposing motion near wide and the changing slopes show nonlinear compensation.}{fig:motion}
+
+\section{Optical performance}
+\subsection{Layouts}
+Figure~\ref{fig:layouts} shows the OpticStudio cross-section at all three anchors. The physical detector is the rightmost image plane at the same axial coordinate in every panel.
+\begin{figure}[htbp]\centering
+\includegraphics[width=.76\linewidth]{layout_wide}\\[-2pt]
+\includegraphics[width=.76\linewidth]{layout_mid}\\[-2pt]
+\includegraphics[width=.76\linewidth]{layout_tele}
+\caption{Native sequential cross-sections at wide, middle and telephoto, top to bottom. All use the same detector station.}\label{fig:layouts}
+\end{figure}
+
+\subsection{Effective focal length}
+The achieved \(\ZoomRatio\times\) focal-length ratio is slightly below the nominal \(3\times\) target, reflecting the weighting given to real-ray focus, field transmission, and geometric clearance during the final optimization.
+
+Table~\ref{tab:anchors} gives the native anchor performance on the fixed detector. For a fixed entrance pupil diameter \(D_{\rm EP}=8.5~\mathrm{mm}\), the first-order F-number scales approximately as \(F/\#=f/D_{\rm EP}\). The OpticStudio working F-numbers in the table use the traced ray cone and are expected to increase with focal length.
+\begin{table}[htbp]\centering\small
+\caption{Fixed-detector native anchor performance. Focus offset uses the independent green least-RMS metric.}\label{tab:anchors}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Metric & Wide & Middle & Telephoto\\\midrule
+\input{tables/final_anchors}
+\end{tabular}\end{table}
+
+\subsection{Spot diagrams}
+Figure~\ref{fig:spots} plots native RGB image-plane intercepts by field at each anchor. Panel axes show offsets about the sample mean. Table~\ref{tab:anchors} gives the independent native Standard Spot chief-ray-referenced RMS radii. The middle corner shows the largest RMS radius of the nine field samples. The comparison reflects the physical detector and includes its residual defocus.
+\plot[.83]{final_spots}{RGB ray intercepts at the fixed detector. Rows span wide to telephoto and columns span center to corner. Blue, green and red markers identify the three wavelengths. Panel scales vary.}{fig:spots}
+
+\subsection{Modulation transfer}
+Figure~\ref{fig:mtf} uses one 0--50 lp/mm scale for three polychromatic FFT curves per setting \cite{fft}. The center tangential MTF values at 10 lp/mm in Table~\ref{tab:anchors} show low contrast, especially near wide. The measurements characterize the delivered image under residual focus and aberrations.
+\plot{final_mtf}{Native polychromatic FFT MTF at the fixed image plane. Solid and dashed lines indicate tangential and sagittal responses, respectively. The plots use a common frequency and modulation scale.}{fig:mtf}
+
+\subsection{Field curvature and distortion}
+Figure~\ref{fig:dist} compares tangential and sagittal focal shifts and native \(f\tan\theta\) distortion. The field-dependent separation indicates astigmatism and variable defocus. The percentage uses OpticStudio's wavelength-specific rectilinear reference. Detector underfill is assessed directly from green chief-ray intercepts relative to the physical corner radius.
+\plot{final_distortion}{Native green field curvature and distortion. The field curvature panel uses solid tangential and dashed sagittal lines. The CSV includes all three wavelengths.}{fig:dist}
+
+\subsection{Chromatic performance}
+Figure~\ref{fig:color} shows native axial longitudinal aberration across the pupil for the three wavelengths. Near the axis, the magnitude of the blue--red focus separation is 2.404, 0.132 and 2.480 mm at wide, middle and telephoto. This pupil-zero spread measures axial color separately from the full-pupil green best focus. Native lateral color shows residual blue--red image separation at the nominal corner as tabulated in Table~\ref{tab:anchors}.
+\plot{final_longitudinal_color}{Native longitudinal focus shifts by wavelength and normalized pupil radius at the three anchors.}{fig:color}
+
+\subsection{Detector mapping}
+The nominal angular corner rays at \(26.334^\circ\), \(13.901^\circ\) and \(9.369^\circ\) transmit. The corresponding green chief rays reach radii of 23.753, 23.570 and 23.043 mm. Relative to the \CornerRadius~mm physical corner, the shortfalls are 0.996, 1.179 and 1.705 mm. The nominal field therefore leaves the physical detector corners underfilled.
+
+\section{Discussion}
+\subsection{Where mechanical compensation works}
+The focus curve in Figure~\ref{fig:focus} shows that compensation works best in the longer half of the zoom. At the nominal 110--140 mm settings the green axial focus lies within 0.007 mm of the fixed detector at every validated position. The nominal 70, 80 and 90 mm settings form a region where best focus lies more than 3.5 mm behind the detector. At wide the error changes sign, placing best focus 3.776 mm in front of the detector. A single detector shim would shift the offsets in the same direction at every setting. Moving the detector to correct the positive peak near 80 mm would therefore make the negative wide offset larger.
+
+The nominal 80 mm setting illustrates the difference between hitting the focal-length target and maintaining focus. Its EFL is only 1.608 mm short of target, yet its best-focus plane is 4.847 mm behind the detector. The two coordinates of the moving groups change both system power and the position of the image plane. Fitting the actual RGB system required balancing EFL errors against real-ray focus, field transmission and clearance. The nonlinear trajectories in Figure~\ref{fig:motion} are the discrete positions that delivered that balance. The behavior between those positions would need to be checked in a continuous cam design.
+
+\subsection{What limits fixed-detector image quality}
+The axial green ray bundle quantifies the contribution of defocus. At wide its RMS radius drops from 232.837 to \(34.409~\mu\mathrm m\) when evaluated at the green best-focus plane. At telephoto it changes only from 100.897 to \(100.876~\mu\mathrm m\), consistent with an axial focus offset of just \(-0.097\) mm. A detector shift would recover much of the green on-axis blur at wide, while the telephoto bundle retains appreciable blur even at best focus. These are single-wavelength axial comparisons. The fixed-detector RGB spot sizes and MTF in Table~\ref{tab:anchors} also include dispersion and off-axis aberrations.
+
+The middle setting shows how strongly the outcome depends on field. Its center RGB RMS radius is \(94.840~\mu\mathrm m\), the smallest of the three anchors, and its near-axis blue--red focus separation is just 0.132 mm. Yet its corner RMS radius rises to \(903.899~\mu\mathrm m\), the largest of the nine anchor field measurements. The separation of the tangential and sagittal focal shifts in Figure~\ref{fig:dist} and the measured corner lateral color show why good axial color correction does not guarantee a sharp corner. At telephoto the corner spot is smaller, even though the near-axis blue--red focus separation grows to 2.480 mm. The doublets supplied chromatic correction variables within a six-element design, and the native results show that axial and off-axis correction still vary with zoom.
+
+The MTF measures a consequence of that blur in image contrast. The wide center transfers about 0.11\% of input modulation at 10 lp/mm, compared with 8.80\% at middle and 7.66\% at telephoto. All three values describe the physical detector plane. The change in working F-number is expected for an 8.5 mm entrance pupil, and the performance trend also reflects different amounts of defocus and aberration at each setting.
+
+\subsection{Transmission, detector mapping, and the final trade-off}
+The dense ray audit establishes that the prescribed angular field passes through the saved apertures at each validated position. Where those rays land is a separate question. The telephoto corner has the smallest anchor corner spot but the greatest green chief-ray shortfall, 1.705 mm. The middle has the largest native distortion percentage, while telephoto has the largest physical shortfall. Native distortion is relative to the analysis reference image height, while detector coverage uses a fixed 24.7487 mm radius. Taken together, the results distinguish transmission, local image quality, and coverage of the detector.
+
+Phase 4 shows what further focus correction would have cost within the tested architecture. The best stable trial reduced worst focus error by 0.138 mm and kept the same seven settings within 2 mm. It also reduced minimum modeled clearance by 29.6\% and minimum radial aperture reserve by 38.5\%. These margins address different failure modes. The radial reserve allows for additional ray height before clipping, while physical clearance limits how far neighboring surfaces can extend at their rims. The stronger trial demonstrated the conflict directly. Enlarging its apertures recovered the missing ray samples and produced modeled surface overlap. Given the small focus gain and unchanged count within 2 mm, retaining Phase 3 preserved larger nominal margins while accepting the remaining defocus and detector underfill quantified here. The calculations behind the comparison are given in Appendix~\ref{app:decisions}.
+
+Overall, the final design demonstrates that the four-group mechanical architecture can maintain a fixed detector and transmit the full nominal RGB angular field over nearly a \(3\times\) focal-length range, but image quality is limited by residual focus motion and off-axis aberrations rather than by ray transmission. The longer-focal-length configurations exhibit the best parfocal behavior, whereas the 70--90 mm region is limited primarily by residual axial focus error. At the field edge and corner, astigmatism, distortion, and lateral color become increasingly important, particularly at the middle zoom setting. The Phase 4 trials further showed that reducing the remaining focus error within the present six-element architecture required sacrificing aperture reserve and physical clearance. The accepted Phase 3 design therefore represents a compromise between zoom range, fixed-detector operation, full-field transmission, image quality, and mechanical feasibility rather than a diffraction-limited optimum.
+
+\section{Limitations}
+The fixed detector sees residual axial focus offsets, incomplete chief-ray corner mapping and substantial geometric blur. The measured RGB image quality is below diffraction-limited performance. Clearance and radial reserves are finite and describe nominal geometry. Six elements and a limited set of even-aspheric terms constrain simultaneous control of focus, distortion and color. The discrete configurations and finite ray grid bound the claims.
+
+\section{Future work}
+Additional shape terms, alternative crown/flint pairs, greater rear-group freedom or more elements could add correction variables. Multi-configuration optimization could include mapping, RMS focus, MTF and geometric margins jointly. A continuous compensation mechanism would require intermediate-position checks and a tolerance analysis covering cam positioning, decenter, tilt, fabrication and assembly.
+
+\section{Conclusion}
+The project produced a six-element mechanically compensated RGB zoom with eleven native positions, 51.630--149.562 mm EFL and a common detector. The full nominal angular field passed the 39,930-ray validation. The frozen design reduced worst green focus error to \FocusWorst~mm and maintained positive nominal geometric and ray margins. Fixed-detector spot, MTF, field and color analyses quantify the residual blur, focus motion and detector underfill. The Phase 4 trials support retaining the Phase 3 balance of focus, aperture reserve and clearance.
+
+The equations, worked checks and candidate selection criteria are detailed in Appendix~\ref{app:decisions}.
+
+\clearpage
+\input{appendix}
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

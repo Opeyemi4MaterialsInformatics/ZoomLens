@@ -1,0 +1,203 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,siunitx,subcaption,float,xcolor,hyperref}
+\graphicspath{{figures/}}
+\sisetup{round-mode=places,round-precision=3}
+\newcommand{\panel}[2]{\begin{subfigure}[b]{.32\linewidth}\centering\includegraphics[width=\linewidth]{#1}\caption{#2}\end{subfigure}}
+\title{\textbf{A Mechanically Compensated RGB Zoom Lens}\\[4pt]\large PHYS 5370 Final Project}
+\author{Opeyemi Akanbi}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A four-group positive--negative--positive--positive zoom was converted from ideal paraxial groups to four spherical N-BK7 singlets and evaluated in Ansys Zemax OpticStudio 2024 R1.03. The reduced-field RGB prototype achieved effective focal lengths of 50.011, 100.001, and \SI{149.996}{\milli\meter} with a common detector coordinate of \SI{190.63285}{\milli\meter}. All 243 sampled rays reached the detector at the prototype fields. The prototype covered 39\% of the specified radial field angles. A separate full-field attempt failed at the wide corner. The project demonstrates first-order zoom and near-parfocal green focus at three anchors. Full-detector RGB image quality remains unresolved.
+\end{abstract}
+
+\section{Introduction}
+A zoom lens varies effective focal length (EFL) through motion of one or more optical groups. Mechanical compensation couples the axial position of a variator, which primarily changes power, to a second moving group that adjusts focus. The front and rear groups and detector define stationary mechanical datums. The objective was a 3$\times$ RGB zoom from 50 to \SI{150}{\milli\meter} over a flat \SI{35}{\milli\meter} by \SI{35}{\milli\meter} detector.
+
+\section{Design requirements}
+Table~\ref{tab:req} defines the three configurations and their required radial fields. A square of half-width \SI{17.5}{\milli\meter} has corner radius \SI{24.7487}{\milli\meter}. For ideal rectilinear imaging, the corresponding radial field is
+\begin{equation}
+\theta=\arctan(r/f).
+\label{eq:field}
+\end{equation}
+The prescribed edge and corner angles follow Eq.~\eqref{eq:field}. Real chief-ray heights were separately assessed from the distortion output. The calculations used a \SI{10}{\milli\meter} entrance pupil diameter inherited from the saved model and green as the primary wavelength.
+
+\begin{table}[htbp]\centering
+\caption{Design requirements and field-angle settings. Wavelengths were 0.4861, 0.5876 (primary), and \SI{0.6563}{\micro\meter}.}
+\label{tab:req}
+\begin{tabular}{lrrrr}
+\toprule Configuration & Target EFL (mm)& Center ($^\circ$)& Edge ($^\circ$)& Corner ($^\circ$)\\\midrule
+Wide &50&0&19.290&26.334\\
+Middle&100&0&9.926&13.901\\
+Telephoto&150&0&6.654&9.369\\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Paraxial design}
+Figure~\ref{fig:arch} shows the power sequence. The group focal lengths are listed in Table~\ref{tab:power}. The thin-lens and propagation matrices in the reduced slope representation in air are
+\begin{equation}
+ L(f)=\begin{pmatrix}1&0\\-1/f&1\end{pmatrix},\qquad
+ P(d)=\begin{pmatrix}1&d\\0&1\end{pmatrix}.
+\label{eq:matrices}
+\end{equation}
+Multiplying the matrices from Eq.~\eqref{eq:matrices} in ray order gives \(M=L_4 P(d_{34}) L_3 P(d_{23}) L_2 P(d_{12}) L_1\). For an axial collimated input ray, the output height is \(Ay\) and slope is \(Cy\). Thus
+\begin{equation}
+ f_{\mathrm{eff}}=-1/C,\qquad \mathrm{BFL}=-A/C.
+\label{eq:efl}
+\end{equation}
+For fixed \(z_4\), Eq.~\eqref{eq:efl} makes a constant BFL equivalent to a fixed paraxial focus. Table~\ref{tab:pgaps} gives the spacing and OpticStudio EFLs. The native paraxial layouts are shown in Fig.~\ref{fig:paraxial}.
+
+\begin{figure}[htbp]\centering
+\fbox{\shortstack{\(G_1^{(+)}\)\\Front}}\;\(\longrightarrow\)\;
+\fbox{\shortstack{\(G_2^{(-)}\)\\Variator}}\;\(\longrightarrow\)\;
+\fbox{\shortstack{\(G_3^{(+)}\)\\Compensator}}\;\(\longrightarrow\)\;
+\fbox{\shortstack{\(G_4^{(+)}\)\\Rear}}\;\(\longrightarrow\)\;
+\fbox{\shortstack{Flat\\detector}}
+\caption{Optical group sequence. \(G_2\) and \(G_3\) translate axially. The other groups and detector define the fixed reference frame.}
+\label{fig:arch}
+\end{figure}
+
+\begin{table}[htbp]\centering
+\caption{Original paraxial group focal lengths.}\label{tab:power}
+\begin{tabular}{lrrrr}\toprule
+Group & \(G_1\) & \(G_2\) & \(G_3\) & \(G_4\)\\\midrule
+Focal length (mm)&111.579&$-24.373$&58.014&94.934\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]\centering
+\caption{Preserved paraxial baselines. All distances and EFLs are in millimeters.}\label{tab:pgaps}
+\begin{tabular}{lrrrrr}\toprule
+Configuration & \(d_{12}\) & \(d_{23}\) & \(d_{34}\) & \(d_{4I}\) & Native EFL\\\midrule
+Wide&56.235&60.450&15.817&52.082&49.999\\
+Middle&70.589&40.749&21.164&52.082&100.000\\
+Telephoto&74.347&24.365&33.790&52.082&150.002\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\panel{paraxial_layout_wide}{Wide}\hfill\panel{paraxial_layout_mid}{Middle}\hfill\panel{paraxial_layout_tele}{Telephoto}
+\caption{Native OpticStudio layouts of the original paraxial model.}\label{fig:paraxial}
+\end{figure}
+
+\section{Conversion to real glass}
+The N-BK7 singlets introduced finite glass thickness, curved interfaces, dispersion, spherical aberration, and field-dependent aberrations. In the supplied design history, the symmetric negative group caused total internal reflection at surface 4. The project started from the rebent version in Table~\ref{tab:original}, where one previously checked ray had reached the image. The fresh batch test found additional failures at surfaces 2 and 3 across the wide and middle fields and at the telephoto corner. The starting OpticStudio EFLs were 61.307, 108.146, and \SI{139.575}{\milli\meter}. The original paraxial model and the two supplied real-glass versions are archived.
+
+\begin{table}[htbp]\centering
+\caption{Spherical starting prescription. The aperture stop is surface 1. Positive distance is measured from the front group toward the detector.}
+\label{tab:original}
+\begin{tabular}{lrrrl}\toprule
+Group&Front radius (mm)&Rear radius (mm)&Glass thickness (mm)&Glass\\\midrule
+\(G_1\)&114.643&$-114.643$&4&N-BK7\\
+\(G_2\)&$-25.000$&60.000&2&N-BK7\\
+\(G_3\)&59.274&$-59.274$&4&N-BK7\\
+\(G_4\)&97.438&$-97.438$&4&N-BK7\\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Optimization method}
+Sequential configurations used three THIC rows for moving-group air spaces and two YFIE rows for the nonzero fields. The last-vertex-to-detector thickness was fixed at \SI{50.75415}{\milli\meter} in every configuration. At each trial the three variable air gaps summed to \SI{125.87870}{\milli\meter}. With fixed group thicknesses, that equality held the rear group and the detector stationary. The native optimization wizard defined RMS spot size relative to the centroid with Gaussian pupil quadrature (three rings, six arms). The archived merit functions also contain explicit CONF/EFFL pairs for 50, 100, and \SI{150}{\milli\meter}, with weight 10 per EFL. The absolute merit values depend on field and wavelength settings.
+
+A separate bounded Python search generated candidates using spherical surface intersections, Snell refraction, and reduced-slope first-order optics. It began with four radii variable at fixed gaps. Later stages varied all eight radii and two independent gaps per configuration, with the third gap derived from the fixed span. Merit residuals penalized focal-length and BFL errors, off-axis image spread, inter-group clearance, and failed-ray conditions. Candidates were then loaded into OpticStudio for independent numerical assessment. The reduced-field green checkpoint restored the three target EFLs at 35\% of the specified angles. The RGB continuation produced a viable sample trace at 39\% and encountered failed rays and focus drift at 41\%. An independent multi-start search for the specified full field yielded a wide-corner miss at surface 2 for all 27 sampled wide-corner RGB rays. Its native EFLs were 54.842, 99.426, and \SI{150.171}{\milli\meter}. Its estimated wide paraxial focus also lay in front of the last glass surface. The trial was rejected.
+
+\section{Reduced-field RGB prescription}
+The best traceable RGB prototype consists of the four N-BK7 singlets in Table~\ref{tab:rx}. Surface 1 is the stop. Surface pairs 1--2, 3--4, 5--6, and 7--8 correspond to groups $G_1$ through $G_4$. Radii and glass thicknesses are common to the three configurations. Semi-diameters in the table are for wide. The full per-configuration native export contains the corresponding middle and telephoto values. Physical edge and mount clearance across the entire motion were outside the validation performed here.
+
+\begin{table}[htbp]\centering
+\caption{Reduced-field prototype prescription. Thickness is the distance to the next surface in millimeters.}\label{tab:rx}
+\small\begin{tabular}{rrrrrll}\toprule
+Surface & Radius (mm)& Wide & Middle & Telephoto & Glass & Wide semi-diameter (mm)\\\midrule
+\input{tables/prescription}
+\end{tabular}
+\end{table}
+
+\section{Zoom motion and fixed detector}
+Figure~\ref{fig:motion} shows the native anchor positions and the eight intervening paraxial root trials. The two trajectories are nonlinear. The real variator moves from \(z=6.500\) to \SI{84.031}{\milli\meter}. The compensator initially moves in the same axial direction, turns near the telephoto end of the calculated trial path, and ends at \SI{88.531}{\milli\meter}. The intermediate points solve for EFL and paraxial focus at the fixed detector. Intermediate real-ray traceability and continuous mechanical clearance remain open. The green paraxial focus at the three anchors lies within \SI{0.044}{\milli\meter} of the detector using the native prescription and BFL output. This is a first-order measure. Field, wavelength, and pupil position produce larger departures.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.94\linewidth]{group_motion}
+\caption{Group front-vertex coordinates and on-axis green paraxial focus residual. Intermediate points are derived from the native prescription. The detector coordinate is \SI{190.63285}{\milli\meter} throughout.}
+\label{fig:motion}
+\end{figure}
+
+\section{Optical performance}
+\subsection{Layouts and first-order measurements}
+Figure~\ref{fig:real} shows the three native 2D layouts. Table~\ref{tab:first} summarizes the first-order results. The archived native prescription reports confirm the EFL values printed by the API and report green BFLs of approximately 50.797, 50.772, and \SI{50.720}{\milli\meter}. The entrance pupil is \SI{10}{\milli\meter} in every configuration. The tele-to-wide EFL ratio is 2.9993.
+
+\begin{figure}[htbp]\centering
+\panel{layout_wide}{Wide}\hfill\panel{layout_mid}{Middle}\hfill\panel{layout_tele}{Telephoto}
+\caption{Native OpticStudio cross sections of the reduced-field RGB prototype.}
+\label{fig:real}
+\end{figure}
+
+\begin{table}[htbp]\centering
+\caption{Native first-order results for the reduced-field RGB prototype. All lengths are in millimeters. \(z_I\) is measured from surface 1.}
+\label{tab:first}
+\begin{tabular}{lrrrrrr}\toprule
+Config. & Target EFL & EFL & Error & Working F/\# & Back gap & \(z_I\)\\\midrule
+\input{tables/first_order}
+\end{tabular}
+\end{table}
+
+\subsection{RGB spots and sampling}
+The angles of the outer field samples were \(10.270^\circ\), \(5.421^\circ\), and \(3.654^\circ\). The sample marked Edge likewise used 39\% of the detector-edge angles. The outer-field image heights in the native spot reports were 8.23, 7.49, and \SI{9.49}{\milli\meter}, compared with the target corner radius of \SI{24.75}{\milli\meter}. Figure~\ref{fig:spots} plots the native batch intercepts at these fields. Nine pupil samples per wavelength and field passed in each configuration, for 243 passing rays total. Table~\ref{tab:quality} lists RMS radii from the native Standard Spot analysis at its chief-ray reference. Separate CSV columns contain geometric radii. At wide, the RMS spot grows from about \SI{526}{\micro\meter} on axis to \SI{1710}{\micro\meter} at the outer field sample. These blur sizes are substantial even within the reduced field.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.86\linewidth]{spots}
+\caption{Native sparse RGB intercepts relative to the per-field sample mean. Panel scales adapt to the spread. Standard Spot RMS and geometric radii were extracted separately from the native spot reports.}
+\label{fig:spots}
+\end{figure}
+
+\begin{table}[htbp]\centering
+\caption{Native image-quality readings at reduced fields. RMS values are in micrometers. The MTF column is center-field tangential modulation at 10 cycles/mm. A dash indicates that the FFT result carries a native sampling warning.}
+\label{tab:quality}
+\begin{tabular}{lrrrrrr}\toprule
+Config.& Center RMS& Edge RMS& Outer RMS& Max. dist. (\%)& MTF& Valid rays\\\midrule
+\input{tables/quality}
+\end{tabular}
+\end{table}
+
+\subsection{Modulation transfer}
+Figure~\ref{fig:mtf} plots polychromatic FFT MTF on the same 0--50 cycles/mm axis for all configurations. The delivered comparison uses a $2048\times2048$ pupil grid for wide and middle and $1024\times1024$ for telephoto. Table~\ref{tab:quality} lists center modulation at 10 cycles/mm.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{mtf}
+\caption{Native RGB FFT MTF for the reduced fields. Solid and dashed traces show tangential and sagittal modulation.}
+\label{fig:mtf}
+\end{figure}
+
+\subsection{Field curvature and distortion}
+Figure~\ref{fig:dist} shows the sagittal and tangential focal shift and F-tan(\(\theta\)) distortion from the native analysis. The largest reported absolute distortion was 21.07\% in the middle configuration. The wide and telephoto maxima were 9.26\% and 0.88\%, respectively, over their tested ranges. The remaining field curvature and distortion limit the practical flat-image field.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.94\linewidth]{distortion}
+\caption{Native field curvature and distortion. Solid and dashed focal-shift curves denote tangential and sagittal components.}
+\label{fig:dist}
+\end{figure}
+
+\subsection{Chromatic performance}
+Figure~\ref{fig:color} combines paraxial focal shift calculated from the archived native prescription and lateral color measured from native chief-ray intercepts. The OpticStudio longitudinal aberration export at normalized pupil zero gives a blue-to-red focus spread of about 1.59, 1.84, and \SI{2.84}{\milli\meter} across the three configurations. A green near-parfocal setting therefore leaves substantial longitudinal color. No glass substitutions or added elements were validated.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.94\linewidth]{chromatic}
+\caption{Paraxial axial focus relative to the fixed detector and batch-traced lateral color relative to green.}
+\label{fig:color}
+\end{figure}
+
+\section{Discussion}
+Finite thickness and real ray bending changed both first-order power and whether off-axis rays cleared the interfaces. The variator rebend corrected the previously observed TIR case while introducing the measured EFL shift. Reoptimizing group bending and spacing restored the focal-length range at reduced fields. The full-field search exposed a wide-angle surface clearance problem. The reduced-field candidate also exhibited large spots, distortion, and wavelength-dependent focus. The physical distinction between a fixed detector and sharp focus at all fields and wavelengths is central to evaluating the result. Additional independent control of dispersion and bending, for example a crown/flint doublet in a positive group, is a possible design extension. Its effect remains to be tested.
+
+\section{Conclusion}
+The ideal paraxial reference met the three EFL targets with a fixed image plane. The four-singlet real-glass prototype demonstrated a near-3$\times$ EFL range and green first-order compensation at all three anchors, with RGB ray transmission over the sampled reduced field. The full \SI{35}{\milli\meter} by \SI{35}{\milli\meter} field, acceptable RGB image quality, and full-range continuous ray validation remain unachieved. The optical files and exports document the reduced-field prototype and the rejected full-field trial separately.
+
+\nocite{zemax,schott}
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
+
+
+
+
+

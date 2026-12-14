@@ -1,0 +1,104 @@
+\appendix
+\section{Appendix: Derivations and engineering decision checks}
+\label{app:decisions}
+The first-order equations establish the layout and motion. The real-ray calculations validate the physical prescription. Numerical examples below use the frozen model exports and the historical trials in Table~\ref{tab:trade}.
+
+\subsection{First-order focal length and mechanical compensation}
+With ray coordinates \((y,u)\) in air, translation by \(d\) gives \(y'=y+du\) and a thin group gives \(u'=u-y/f\). These are the \(P(d)\) and \(L(f)\) matrices in the main text. For a collimated incident ray \((y_0,0)\), the ray emerging from G4 is \((Ay_0,Cy_0)\). After another distance \(b\), its height is \((A+bC)y_0\). The back focal distance from the G4 reference plane is therefore \(b=-A/C\). In the same air medium on both sides, \(\det M=1\). At the focal plane, the coefficient mapping input angle to height is \(B+bD=(BC-AD)/C=-1/C\). Thus \(f_{\rm eff}=-1/C\). The two first-order conditions for a specified setting are
+\[
+ C=-1/f_{\rm target},\qquad A+d_{4I}C=0.
+\]
+Fixing G1 and G4 also fixes \(d_{12}+d_{23}+d_{34}\). The baseline leaves two independent gaps for these two conditions. At wide, the rounded gaps in Table~\ref{tab:parax} sum to \(132.502\) mm and the image lies another \(52.082\) mm beyond G4. The real prescription uses surface vertices. With \(t_j\) the thickness following surface \(j\), its coordinates are
+\[
+ z_{G2}=\sum_{j=1}^{3}t_j,\quad z_{G3}=\sum_{j=1}^{6}t_j,\quad
+ z_{G4}=\sum_{j=1}^{9}t_j,\quad z_{\rm det}=\sum_{j=1}^{11}t_j.
+\]
+The two segments around the powerless air datum count toward the same G2--G3 gap. In the final file \(z_{\rm det}=190.63285\) mm and \(z_{\rm det}-z_{G4}\) includes the thickness of G4. Figure~\ref{fig:motion} uses these vertex sums for each solved setting.
+
+\subsection{From paraxial powers to real RGB refraction}
+Using the reduced paraxial slope \(v=nu\), a refracting interface changes the slope by \(-\Phi y\), where \(\Phi=(n_2-n_1)/R\). Translation through axial thickness \(t\) changes the height by \(tv/n\). Multiplying the two refractions and the translation for a singlet in air gives
+\[
+ \Phi_{\rm singlet}=\Phi_1+\Phi_2-\frac{t}{n}\Phi_1\Phi_2,\qquad
+ \Phi_1=\frac{n-1}{R_1},\qquad \Phi_2=\frac{1-n}{R_2}.
+\]
+In the thin limit, a paired bend with \(\delta(1/R_1)\simeq\delta(1/R_2)\) preserves the summed singlet power to first order. It changes the surface normals and therefore the incidence angles. For real rays, Snell's law gives \(n_1\sin i=n_2\sin r\), so a glass-to-air ray undergoes TIR for \(i>\arcsin(n_2/n_1)\). This explains the G2 bending test. Native ray status across the field determined whether a bend actually recovered transmission.
+
+For a thin crown/flint pair, define \(V=(n_d-1)/(n_F-n_C)\), using the green reference \(d\) and blue and red lines \(F,C\). The first-order blue--red power difference of each element is approximately \(\Phi_d/V\). To retain net power \(\Phi_g\) while canceling primary axial color, solve
+\[
+ \Phi_{\rm crown}+\Phi_{\rm flint}=\Phi_g,\qquad
+ \frac{\Phi_{\rm crown}}{V_{\rm crown}}+
+ \frac{\Phi_{\rm flint}}{V_{\rm flint}}=0.
+\]
+This gives \(\Phi_{\rm crown}=\Phi_g V_{\rm crown}/(V_{\rm crown}-V_{\rm flint})\) and \(\Phi_{\rm flint}=-\Phi_g V_{\rm flint}/(V_{\rm crown}-V_{\rm flint})\). The differing dispersion of N-BK7 and N-SF5 provides this degree of freedom \cite{schott,smith}. These thin equations motivate the powered pairs. The finite-thickness native traces determine residual color, field behavior, and TIR in the actual zoom.
+
+\subsection{Targets, working aperture, and detector mapping}
+For a detector half-width \(a=17.5\) mm, the nominal edge and corner radii are \(a\) and \(a\sqrt2\). The nominal angles satisfy \(r=f_{\rm target}\tan\theta\). The model stores rounded anchor angles. At wide, \(\arctan(24.74874/50)\simeq26.334^\circ\). The EFL error and zoom ratio follow directly from the native EFL:
+\[
+ e_f=100\frac{f_{\rm actual}-f_{\rm target}}{f_{\rm target}},\qquad
+ Z=\frac{f_{\rm tele}}{f_{\rm wide}}
+   \simeq\frac{149.562197}{51.630120}=2.8968.
+\]
+For example, wide EFL is \(3.260\%\) above target. With a common entrance pupil \(D_{\rm EP}=8.5\) mm, \(f/D_{\rm EP}\) gives about 6.074 at wide. The native working value of 6.112 comes from the traced image-space cone. The same pupil gives a slower working F-number at longer EFL.
+
+Let \(r_g=\sqrt{x_g^2+y_g^2}\) for the green chief ray at the fixed plane. The shortfall is \(a\sqrt2-r_g\). At wide this gives \(24.748737-23.753127=0.995610\) mm. Native rectilinear distortion is
+\[
+ D(\theta,\lambda)=100\frac{r_{\rm real}(\theta,\lambda)-r_{\rm ref}(\theta,\lambda)}
+ {r_{\rm ref}(\theta,\lambda)},\qquad
+ r_{\rm ref}=f_{\rm dist}(\lambda)\tan\theta ,
+\]
+for nonzero reference height, with the on-axis entry given as zero. The native report supplies \(f_{\rm dist}\) for each wavelength and the maximum distortion magnitude. This reference explains why maximum percentage distortion and detector-corner shortfall are separate quantities. The latter uses the actual physical corner radius.
+
+\subsection{Ray sampling, radial reserve, and surface clearance}
+The field grid contains normalized angular fractions \(0,1/8,\ldots,1\) plus the exact edge fraction \(\theta_{\rm edge}/\theta_{\rm corner}\). The pupil uses the chief and 24 azimuths on each of five normalized radii \(0.25,0.50,0.75,0.95,1.00\), for \(1+5(24)=121\) samples. Thus \(11(10)(3)(121)=39{,}930\) rays are tested at the image. A sample passes when both native error and vignette codes are zero. The audit also measures individual surface hits independently. For surface \(s\), configuration \(k\), and sampled successful hit \(i\), the radial reserve is
+\[
+ m_{s,k}=a_{s,k}-\max_i\sqrt{x_{s,k,i}^2+y_{s,k,i}^2},\qquad
+ m_{\rm min}=\min_{s,k}m_{s,k}.
+\]
+Here \(a_{s,k}\) is the clear semi-diameter. For example, at wide S1 gives \(4.907547-4.827547=0.080000\) mm. A hit beyond the clear semi-diameter is counted separately from native failure codes.
+
+Clearance uses the axial positions of the facing surfaces at a common radial height \(h\). With signed curvature \(c_s=1/R_s\), conic constant \(K_s\) and retained fourth-order coefficient \(A_{4,s}\), the modeled sag is
+\[
+ q_s(h)=\frac{c_sh^2}{1+\sqrt{1-(1+K_s)c_s^2h^2}}+A_{4,s}h^4 .
+\]
+The conic term vanishes for a plane. For a facing pair \(s,t\), the axial separation is \(z_t-z_s+q_t(h)-q_s(h)\). The script evaluates 65 equally spaced heights from zero to \(\min(a_s,a_t)\) per checked pair, skipping the air datum as a physical interface. The minimum across heights, pairs and settings is \(0.409501\) mm for the accepted lens. A negative value signals surface overlap in this modeled geometry. Radial reserve measures ray clearance inside an aperture, while the sag check measures separation between surfaces. Increasing a semi-diameter can improve the first quantity and worsen the second.
+
+\subsection{Real axial best focus and the optimization surrogate}
+In homogeneous image space the transverse position of ray \(i\) at detector-relative displacement \(d\) is \(r_i+d\,u_i\), where \(u_i=(l_i/n_i,m_i/n_i)\) uses the outgoing direction cosines. Subtracting the centroid at the displaced plane gives \(r_i^\circ+d\,u_i^\circ\), with circles denoting mean-centered quantities. The RMS squared is
+\[
+ S(d)=\frac{1}{N}\sum_i \left|r_i^\circ+d\,u_i^\circ\right|^2,\qquad
+ S'(d)=\frac{2}{N}\sum_i u_i^\circ\cdot(r_i^\circ+d\,u_i^\circ).
+\]
+Since \(S''(d)=2\sum_i|u_i^\circ|^2/N>0\) for the traced converging bundle, \(S'(d)=0\) gives the minimum quoted in Section~8. The focus metric uses 121 green on-axis rays. The nominal 80 mm setting gives \(z_{\rm best}=195.480063\) mm, hence \(d=+4.847213\) mm. On the same axial sample, \(\sqrt{S}\) falls from \(199.041~\mu\mathrm m\) at the physical detector to \(51.636~\mu\mathrm m\) at that displaced plane. The reported RGB image performance uses the physical detector coordinate.
+
+The localized Phase 4 damped least-squares trials used a cheaper rotational meridional surrogate. At the five positive pupil radii, let \(y_j\) denote native \textup{REAY} and \(u_j\) native \textup{RETY}. Symmetry gives a zero axial centroid in the ideal rotational model. With \(Q=\sum_j y_j u_j\) and \(U=\sum_j u_j^2\), the projected focus estimate is \(-Q/U\). The native merit used \textup{OSUM} over all five products and a focus term proportional to
+\[
+ \frac{(Q-Q_{\rm target})^2}{\max(U_0,10^{-7})^2},
+\]
+where \(U_0\) is evaluated when building the merit. Active positions use \(Q_{\rm target}=0\). Protected positions use the starting numerator. EFL targets, bounded curvature and motion, ray-height checks, and axial and edge-thickness operands constrained the search. The dense metric and surface audit supplied the candidate comparison.
+
+\subsection{Fixed-detector image metrics}
+For the native Standard Spot report, the chief-ray-referenced RMS radius is the square root of the mean squared transverse distance from the analysis reference, \(\sqrt{\langle(x-x_{\rm ref})^2+(y-y_{\rm ref})^2\rangle}\). Multiplying the radius in mm by \(1000\) gives micrometers. The plotted point cloud uses the sample centroid as an offset origin. Table~\ref{tab:anchors} uses the native spot analysis radii.
+
+For incoherent imaging, the normalized optical transfer function is the Fourier transform of the intensity point spread function \(p\), normalized at zero spatial frequency. Thus
+\[
+ \operatorname{MTF}(\nu_x,\nu_y)=
+ \left|\frac{\mathcal F\{p\}(\nu_x,\nu_y)}{\mathcal F\{p\}(0,0)}\right|.
+\]
+OpticStudio computes the polychromatic diffraction response with the configured wavelengths and their weights \cite{fft}. The tabulated center value is the tangential native response at \(10\) lp/mm. Its wide value, \(0.001108\), corresponds to \(0.1108\%\) modulation transfer at that frequency. Native tangential and sagittal focal shifts identify where the two ray fans focus relative to the analysis reference plane. Their separation indicates astigmatism. Near-axis axial color is \(|z_{\rm blue}(0)-z_{\rm red}(0)|\) from the native longitudinal curves. At wide the exported values give \(|-4.601-(-2.197)|=2.404\) mm. The lateral color export gives the signed blue--red transverse separation versus normalized field. At the wide corner its magnitude is \(519.18~\mu\mathrm m\).
+
+\subsection{Quantitative selection of the final checkpoint}
+For each candidate, define \(E=\max_k |d_k|\) and \(N_2=\#\{k:|d_k|\le2~\mathrm{mm}\}\), using the physical detector plane and the same green real-ray focus metric. Phase 3 reduced the Phase 2 worst focus error by approximately
+\[
+ 100\frac{11.328-4.847}{11.328}=57.2\%,
+ \qquad N_2=7.
+\]
+The accepted checkpoint passed every sampled ray, retained positive modeled clearance, preserved the target angular fields, and kept the detector fixed. To assess the cost of pursuing the remaining focus error, the relative changes from Phase 3 to the best stable Phase 4 trial are
+\[
+ \begin{aligned}
+ \text{focus gain} &\simeq 100(4.847213-4.709323)/4.847213=2.8\%,\\
+ \text{surface clearance loss} &\simeq 100(0.409501-0.288292)/0.409501=29.6\%,\\
+ \text{radial reserve loss} &\simeq 100(0.080000-0.049192)/0.080000=38.5\%.
+ \end{aligned}
+\]
+Both stable designs have \(N_2=7\) and 39,930 passes. The stronger Phase 4 trial reached \(E\simeq4.193\) mm but lost 73 rays. Its aperture-expanded diagnostic reached full sampled transmission with \(-0.760\) mm modeled clearance, failing the positive separation check. No tested trial met \(E\le2\) mm. The final selection was an engineering trade-off between the measured focus gain and the losses in physical margins. The quantitative guards and the trade-off account for the choice of Phase 3.
+

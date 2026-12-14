@@ -1,0 +1,4 @@
+config,nominal_corner_deg,nominal_green_chief_height_mm,required_green_chief_height_mm,equivalent_square_side_mm,required_input_angle_deg,extended_pupil_samples,extended_ray_failures,beyond_common_clearance
+1,26.334,23.380282151211855,24.748737341529164,33.06471211035341,,0,,
+6,13.901,23.58602680905886,24.748737341529164,33.355678995866455,,0,,
+11,9.369,23.29445622426707,24.748737341529164,32.943335920464854,10.291252547162749,363,0,0

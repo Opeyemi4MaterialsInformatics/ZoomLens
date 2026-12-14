@@ -1,0 +1,10 @@
+config,field,rms_um,geometric_radius_um,sampled_valid_rays
+Wide,Center,525.71779,960.119597,27
+Wide,Edge,1266.61329,3637.69377,27
+Wide,Corner,1710.29946,4915.04664,27
+Mid,Center,180.025988,337.171903,27
+Mid,Edge,561.920765,1446.8653,27
+Mid,Corner,1116.90087,2838.45665,27
+Tele,Center,260.068644,473.64128,27
+Tele,Edge,218.396744,493.745681,27
+Tele,Corner,184.637876,453.24847,27

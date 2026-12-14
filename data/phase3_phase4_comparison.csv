@@ -1,0 +1,10 @@
+metric,phase3,phase4
+Worst absolute focus error (mm),4.847213109591476,4.709323295890254
+Configurations within 2 mm,7,7
+Wide EFL (mm),51.630119975977316,51.95348155079465
+Middle EFL (mm),101.62829778877614,101.5805660263242
+Tele EFL (mm),149.56219734118199,149.51728729840875
+Passing sampled rays,39930,39930
+Failed sampled rays,0,0
+Minimum modeled clearance (mm),0.409501352756208,0.28829241854131205
+Radial aperture reserve (mm),0.07999999999997698,0.04919218827805949

@@ -1,0 +1,23 @@
+metric,phase2,phase3
+Wide EFL (mm),50.43424992303304,51.630119975977316
+Wide corner image height (mm),23.380282151211855,23.75312690991718
+Wide center RMS (um),474.845898,267.932478
+Wide corner RMS (um),684.061783,723.718602
+Wide green focus offset (mm),-6.964335974069682,-3.776186540787487
+Middle EFL (mm),100.02556768131012,101.62829778877614
+Middle corner image height (mm),23.58602680905886,23.570088489463075
+Middle center RMS (um),81.4359103,94.8398501
+Middle corner RMS (um),604.333909,903.898953
+Middle green focus offset (mm),0.49733112121013245,1.3575736399618863
+Tele EFL (mm),149.76259757412296,149.56219734118199
+Tele corner image height (mm),23.29445622426707,23.043278153103422
+Tele center RMS (um),255.976796,116.601735
+Tele corner RMS (um),327.961781,209.644581
+Tele green focus offset (mm),-11.32809761852399,-0.09745526540418785
+Maximum absolute green focus offset (mm),11.32809761852399,4.847213109591476
+Minimum modeled clearance (mm),0.3765463953164421,0.409501352756208
+Minimum intergroup air gap (mm),0.6164868749196994,0.409501352756208
+Minimum ray to clear aperture margin (mm),0.11999999999996191,0.07999999999997698
+Passing sampled rays,39930,39930
+Failed sampled rays,0,0
+Surface-ray aperture overruns,0,0

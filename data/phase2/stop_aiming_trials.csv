@@ -1,0 +1,6 @@
+method,advanced,cache,config_3_failure_count,all_config_failure_count
+Real,False,False,3,
+Real,True,False,3,
+Real,True,True,3,
+Paraxial,False,False,3,
+Off,False,False,1,
